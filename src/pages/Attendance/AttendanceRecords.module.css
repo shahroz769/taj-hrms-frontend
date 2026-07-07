@@ -576,3 +576,19 @@
   pointer-events: none;
   z-index: 1;
 }
+
+.cornerBadgeDevice {
+  position: absolute;
+  bottom: -7px;
+  right: -10px;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  font-size: 8px;
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 0 4px;
+  line-height: 14px;
+  pointer-events: none;
+  z-index: 1;
+}

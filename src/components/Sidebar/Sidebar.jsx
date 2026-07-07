@@ -167,7 +167,12 @@ const Sidebar = () => {
                         exit={{ height: 0, opacity: 0 }}
                         transition={submenuTransition}
                       >
-                        {item.children.map((subItem, subIndex) => (
+                        {item.children
+                          .filter(
+                            (subItem) =>
+                              !subItem.roles || subItem.roles.includes(role),
+                          )
+                          .map((subItem, subIndex) => (
                           <Link
                             key={subIndex}
                             to={subItem.path}

@@ -36,6 +36,16 @@ import AuthLayout from "./layouts/AuthLayout";
 import DashboardLayout from "./layouts/DashboardLayout";
 import { Toaster } from "@/components/ui/sonner";
 import AllowanceComponents from "./pages/Allowances/AllowanceComponents";
+import BiometricDevicesSetups from "./pages/Setups/BiometricDevices/BiometricDevicesSetups";
+import DeviceDetailPage from "./pages/Setups/BiometricDevices/DeviceDetailPage";
+import PunchLogsPage from "./pages/Setups/BiometricDevices/PunchLogsPage";
+import UnmatchedPinsPage from "./pages/Setups/BiometricDevices/UnmatchedPinsPage";
+import { Navigate, useParams } from "react-router";
+
+function AdminBiometricDetailRedirect() {
+  const { id } = useParams();
+  return <Navigate to={`/setups/biometric-devices/${id}`} replace />;
+}
 
 function App() {
   const dispatch = useDispatch();
@@ -94,6 +104,43 @@ function App() {
                 <Route
                   path="/setups/attendance-rules"
                   element={<AttendanceRulesSetups />}
+                />
+                <Route
+                  path="/setups/biometric-devices"
+                  element={<BiometricDevicesSetups />}
+                />
+                <Route
+                  path="/setups/biometric-devices/logs"
+                  element={<PunchLogsPage />}
+                />
+                <Route
+                  path="/setups/biometric-devices/unmatched-pins"
+                  element={<UnmatchedPinsPage />}
+                />
+                <Route
+                  path="/setups/biometric-devices/:id"
+                  element={<DeviceDetailPage />}
+                />
+                {/* Legacy redirects */}
+                <Route
+                  path="/admin/biometric-devices"
+                  element={<Navigate to="/setups/biometric-devices" replace />}
+                />
+                <Route
+                  path="/admin/biometric-devices/register"
+                  element={<Navigate to="/setups/biometric-devices" replace />}
+                />
+                <Route
+                  path="/admin/biometric-devices/logs"
+                  element={<Navigate to="/setups/biometric-devices/logs" replace />}
+                />
+                <Route
+                  path="/admin/biometric-devices/unmatched-pins"
+                  element={<Navigate to="/setups/biometric-devices/unmatched-pins" replace />}
+                />
+                <Route
+                  path="/admin/biometric-devices/:id"
+                  element={<AdminBiometricDetailRedirect />}
                 />
               </Route>
 

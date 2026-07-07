@@ -29,6 +29,7 @@ export const sidebarItems = [
       { label: "Allowance Components", path: "/allowances/components" },
       { label: "Shifts", path: "/setups/shifts" },
       { label: "Attendance Rules", path: "/setups/attendance-rules" },
+      { label: "ZKTeco Devices", path: "/setups/biometric-devices" },
       { label: "Warning Types", path: "/compliance/warning-types" },
       { label: "Employees", path: "/workforce/employees/add" },
     ],
@@ -52,7 +53,24 @@ export const sidebarItems = [
     roles: [ROLES.admin, ROLES.supervisor],
     collapsible: true,
     collapseIcon: ChevronDownIcon,
-    children: [{ label: "Attendance Records", path: "/attendance/records" }],
+    children: [
+      { label: "Attendance Records", path: "/attendance/records" },
+      {
+        label: "ZKTeco Devices",
+        path: "/setups/biometric-devices",
+        roles: [ROLES.admin],
+      },
+      {
+        label: "Device Punch Logs",
+        path: "/setups/biometric-devices/logs",
+        roles: [ROLES.admin],
+      },
+      {
+        label: "Unmatched PINs",
+        path: "/setups/biometric-devices/unmatched-pins",
+        roles: [ROLES.admin],
+      },
+    ],
   },
   {
     label: "Leaves",

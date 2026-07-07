@@ -860,6 +860,9 @@ const AddEmployee = () => {
             <div className={styles.formGroup}>
               {renderLabel("Employee ID")}
               <Input value={nextEmployeeIdData?.employeeID || ""} readOnly />
+              <span className={styles.helperText}>
+                Use this same ID as the User ID on the ZKTeco device
+              </span>
             </div>
             <div className={styles.formGroup}>
               {renderLabel("Employment Type", true)}

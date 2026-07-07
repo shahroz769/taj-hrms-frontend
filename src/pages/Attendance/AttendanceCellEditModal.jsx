@@ -46,6 +46,7 @@ import { fetchShiftsList } from "@/services/employeeShiftsApi";
 
 // Utils
 import { formatDate, formatTimeToAMPM } from "@/utils/dateUtils";
+import { pkTimeStringFromDate, pkWeekdayName } from "@/utils/pakistanTime";
 
 // ============================================================================
 // HELPERS
@@ -54,14 +55,7 @@ import { formatDate, formatTimeToAMPM } from "@/utils/dateUtils";
 /**
  * Build a "HH:MM" string from a Date object.
  */
-const toTimeStr = (date) => {
-  if (!date) return "";
-  const d = new Date(date);
-  if (isNaN(d.getTime())) return "";
-  const h = d.getUTCHours().toString().padStart(2, "0");
-  const m = d.getUTCMinutes().toString().padStart(2, "0");
-  return `${h}:${m}`;
-};
+const toTimeStr = (date) => pkTimeStringFromDate(date);
 
 /**
  * Combine a date (YYYY-MM-DD) with a time string (HH:MM) into an ISO string.
@@ -350,7 +344,7 @@ const AttendanceCellEditModal = ({
     selectedShiftObj.segments.length === 2;
 
   const dayNameForOff = date
-    ? date.toLocaleString("en-GB", { weekday: "long", timeZone: "UTC" })
+    ? pkWeekdayName(date)
     : "";
   const isOffDayForSelectedShift =
     selectedShiftObj && dayNameForOff
@@ -505,7 +499,7 @@ const AttendanceCellEditModal = ({
 
   const DAY_ABBR = { Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat", Sunday: "Sun" };
   const ALL_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const dayName = date ? date.toLocaleString("en-GB", { weekday: "long", timeZone: "UTC" }) : "";
+  const dayName = date ? pkWeekdayName(date) : "";
 
   return (
     <>

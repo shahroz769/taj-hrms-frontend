@@ -51,6 +51,14 @@ import AttendanceCellEditModal from "./AttendanceCellEditModal";
 import { fetchMonthlyAttendance } from "@/services/attendancesApi";
 import { fetchEmployeeShiftOnDate } from "@/services/employeeShiftsApi";
 
+// Utils
+import {
+  getCurrentPkYearMonth,
+  isPkToday,
+  pkCalendarDateUtc,
+  pkDayOfWeek,
+} from "@/utils/pakistanTime";
+
 // Styles
 import styles from "./AttendanceRecords.module.css";
 
@@ -82,20 +90,11 @@ const getDaysInMonth = (year, month) => {
   return Array.from({ length: count }, (_, i) => i + 1);
 };
 
-/** Check if a date is today */
-const isToday = (year, month, day) => {
-  const today = new Date();
-  return (
-    today.getFullYear() === year &&
-    today.getMonth() === month &&
-    today.getDate() === day
-  );
-};
+/** Check if a date is today (Pakistan calendar). */
+const isToday = (year, month, day) => isPkToday(year, month, day);
 
-/** Get day-of-week for a date (0=Sun … 6=Sat) */
-const getDayOfWeek = (year, month, day) => {
-  return new Date(year, month, day).getDay();
-};
+/** Get day-of-week for a date (0=Sun … 6=Sat) in Pakistan. */
+const getDayOfWeek = (year, month, day) => pkDayOfWeek(year, month, day);
 
 // =============================================================================
 // COMPONENT
@@ -114,12 +113,12 @@ const AttendanceRecords = () => {
   // ---------------------------------------------------------------------------
   const getInitialMonth = () => {
     const urlMonth = searchParams.get("month");
-    return urlMonth !== null ? Number(urlMonth) : new Date().getMonth();
+    return urlMonth !== null ? Number(urlMonth) : getCurrentPkYearMonth().month;
   };
 
   const getInitialYear = () => {
     const urlYear = searchParams.get("year");
-    return urlYear !== null ? Number(urlYear) : new Date().getFullYear();
+    return urlYear !== null ? Number(urlYear) : getCurrentPkYearMonth().year;
   };
 
   const getInitialLimit = () => {
@@ -285,7 +284,7 @@ const AttendanceRecords = () => {
 
   // Cell click: open edit modal
   const handleCellClick = useCallback(async (emp, day, record) => {
-    const date = new Date(Date.UTC(selectedYear, selectedMonth, day));
+    const date = pkCalendarDateUtc(selectedYear, selectedMonth, day);
     const mo = String(selectedMonth + 1).padStart(2, "0");
     const dd = String(day).padStart(2, "0");
     const dateStr = `${selectedYear}-${mo}-${dd}`;
@@ -382,6 +381,9 @@ const AttendanceRecords = () => {
         )}
         {Array.isArray(record.segments) && record.segments.length === 2 && (
           <span className={styles.cornerBadgeSplit}>Split</span>
+        )}
+        {record.source === "device" && (
+          <span className={styles.cornerBadgeDevice}>Device</span>
         )}
       </span>
     );
